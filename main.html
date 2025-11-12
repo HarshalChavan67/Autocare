@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCare India | Vehicle Service Booking</title>
+    <!-- Fix the CSS path -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <h1>AutoCare <span>India</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#location">Location</a></li>
+                        <li><a href="#services">Service Centers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="admin.html" id="adminLink" style="display: none;"><i class="fas fa-cog"></i> Admin</a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <span id="userName">User</span>
+                    <button class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Professional Vehicle Service & Maintenance</h2>
+                <p>Book your next car service online with our certified technicians. We offer a wide range of services to keep your vehicle running smoothly.</p>
+                <button class="btn btn-primary" onclick="scrollToSection('services')">Book Service Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="section" id="location">
+        <div class="container">
+            <div class="section-title">
+                <h2>Select Your Location</h2>
+                <p>Choose your city to find authorized service centers near you</p>
+            </div>
+            <div class="location-content">
+                <div class="city-card">
+                    <div class="city-icon">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h2 class="city-name">Satara, Maharashtra</h2>
+                    <p class="city-description">Find authorized service centers in Satara for all your vehicle needs. Our network of trusted service centers ensures quality service for your vehicle.</p>
+                    <button class="btn btn-primary" onclick="scrollToSection('services')">Confirm Location</button>
+                </div>
+                
+                <div class="map-container">
+                    <div class="map-header">
+                        <h3>Service Centers in Satara</h3>
+                        <span><i class="fas fa-map-marker-alt"></i> 6 centers nearby</span>
+                    </div>
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>Satara, Maharashtra</p>
+                        <small>Service centers are marked on the map</small>
+                        <div class="service-markers">
+                            <div class="marker marker-1" title="Honda Service Center"></div>
+                            <div class="marker marker-2" title="Suzuki Service Center"></div>
+                            <div class="marker marker-3" title="TVS Service Center"></div>
+                            <div class="marker marker-4" title="Mahindra Service Center"></div>
+                            <div class="marker marker-5" title="Tata Service Center"></div>
+                            <div class="marker marker-6" title="Hero Service Center"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Centers Section -->
+    <section class="section" id="services" style="background: #f8f9fa;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Authorized Service Centers</h2>
+                <p>Choose from our network of trusted service centers in Satara</p>
+            </div>
+            <div class="centers-grid">
+                <!-- Honda Service Center -->
+                <div class="center-card">
+                    <div class="center-header">
+                        <div class="center-logo">
+                            <img src="honda-logo.png" alt="Honda Logo">
+                        </div>
+                        <h3>Honda Service Center</h3>
+                    </div>
+                    <div class="center-content">
+                        <div class="center-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Shivaji Nagar, Satara</p>
+                            <p><i class="fas fa-phone"></i> 02162-234567</p>
+                            <p><i class="fas fa-clock"></i> 9:00 AM - 6:00 PM</p>
+                            <p><i class="fas fa-star"></i> 4.5/5 (120 reviews)</p>
+                        </div>
+                        <div class="services-list">
+                            <h4>Popular Services</h4>
+                            <div class="service-item">
+                                <span class="service-name">Oil Change</span>
+                                <span class="service-price">₹499</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-name">General Service</span>
+                                <span class="service-price">₹899</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-name">Brake Service</span>
+                                <span class="service-price">₹799</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary book-btn" data-center="Honda Service Center">Book Service</button>
+                    </div>
+                </div>
+
+                <!-- Suzuki Service Center -->
+                <div class="center-card">
+                    <div class="center-header">
+                        <div class="center-logo">
+                            <img src="suzuki-logo.png" alt="Suzuki Logo">
+                        </div>
+                        <h3>Suzuki Service Center</h3>
+                    </div>
+                    <div class="center-content">
+                        <div class="center-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Sadar Bazar, Satara</p>
+                            <p><i class="fas fa-phone"></i> 02162-245678</p>
+                            <p><i class="fas fa-clock"></i> 8:30 AM - 7:00 PM</p>
+                            <p><i class="fas fa-star"></i> 4.3/5 (95 reviews)</p>
+                        </div>
+                        <div class="services-list">
+                            <h4>Popular Services</h4>
+                            <div class="service-item">
+                                <span class="service-name">Oil Change</span>
+                                <span class="service-price">₹449</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-name">General Service</span>
+                                <span class="service-price">₹849</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-name">AC Service</span>
+                                <span class="service-price">₹1299</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary book-btn" data-center="Suzuki Service Center">Book Service</button>
+                    </div>
+                </div>
+
+                <!-- TVS Service Center -->
+                <div class="center-card">
+                    <div class="center-header">
+                        <div class="center-logo">
+                            <img src="tvs-logo.png" alt="TVS Logo">
+                        </div>
+                        <h3>TVS Service Center</h3>
+                    </div>
+                    <div class="center-content">
+                        <div class="center-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Station Road, Satara</p>
+                            <p><i class="fas fa-phone"></i> 02162-256789</p>
+                            <p><i class="fas fa-clock"></i> 9:00 AM - 6:30 PM</p>
+                            <p><i class="fas fa-star"></i> 4.6/5 (110 reviews)</p>
+                        </div>
+                        <div class="services-list">
+                            <h4>Popular Services</h4>
+                            <div class="service-item">
+                                <span class="service-name">Oil Change</span>
+                                <span class="service-price">₹399</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-name">General Service</span>
+                                <span class="service-price">₹799</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-name">Chain Service</span>
+                                <span class="service-price">₹299</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary book-btn" data-center="TVS Service Center">Book Service</button>
+                    </div>
+                </div>
+
+                <!-- Mahindra Service Center -->
+                <div class="center-card">
+                    <div class="center-header">
+                        <div class="center-logo">
+                            <img src="mahindra-logo.png" alt="Mahindra Logo">
+                        </div>
+                        <h3>Mahindra Service Center</h3>
+                    </div>
+                    <div class="center-content">
+                        <div class="center-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Pune Road, Satara</p>
+                            <p><i class="fas fa-phone"></i> 02162-267890</p>
+                            <p><i class="fas fa-clock"></i> 8:00 AM - 7:30 PM</p>
+                            <p><i class="fas fa-star"></i> 4.4/5 (85 reviews)</p>
+                        </div>
+                        <div class="services-list">
+                            <h4>Popular Services</h4>
+                            <div class="service-item">
+                                <span class="service-name">Oil Change</span>
+                                <span class="service-price">₹599</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-name">General Service</span>
+                                <span class="service-price">₹1299</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-name">Suspension Service</span>
+                                <span class="service-price">₹1499</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary book-btn" data-center="Mahindra Service Center">Book Service</button>
+                    </div>
+                </div>
+
+                <!-- Tata Service Center -->
+                <div class="center-card">
+                    <div class="center-header">
+                        <div class="center-logo">
+                            <img src="tata-logo.png" alt="Tata Logo">
+                        </div>
+                        <h3>Tata Service Center</h3>
+                    </div>
+                    <div class="center-content">
+                        <div class="center-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Mahatma Gandhi Road, Satara</p>
+                            <p><i class="fas fa-phone"></i> 02162-278901</p>
+                            <p><i class="fas fa-clock"></i> 8:30 AM - 7:00 PM</p>
+                            <p><i class="fas fa-star"></i> 4.2/5 (78 reviews)</p>
+                        </div>
+                        <div class="services-list">
+                            <h4>Popular Services</h4>
+                            <div class="service-item">
+                                <span class="service-name">Oil Change</span>
+                                <span class="service-price">₹549</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-name">General Service</span>
+                                <span class="service-price">₹999</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-name">Electrical Check</span>
+                                <span class="service-price">₹699</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary book-btn" data-center="Tata Service Center">Book Service</button>
+                    </div>
+                </div>
+
+                <!-- Hero Service Center -->
+                <div class="center-card">
+                    <div class="center-header">
+                        <div class="center-logo">
+                            <img src="hero-logo.png" alt="Hero Logo">
+                        </div>
+                        <h3>Hero Service Center</h3>
+                    </div>
+                    <div class="center-content">
+                        <div class="center-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Rajwada Chowk, Satara</p>
+                            <p><i class="fas fa-phone"></i> 02162-289012</p>
+                            <p><i class="fas fa-clock"></i> 9:00 AM - 6:00 PM</p>
+                            <p><i class="fas fa-star"></i> 4.7/5 (135 reviews)</p>
+                        </div>
+                        <div class="services-list">
+                            <h4>Popular Services</h4>
+                            <div class="service-item">
+                                <span class="service-name">Oil Change</span>
+                                <span class="service-price">₹349</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-name">General Service</span>
+                                <span class="service-price">₹749</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-name">Carburetor Cleaning</span>
+                                <span class="service-price">₹399</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary book-btn" data-center="Hero Service Center">Book Service</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AutoCare India</h3>
+                    <p>Professional vehicle service and maintenance with certified technicians across India.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#location">Location</a></li>
+                        <li><a href="#services">Service Centers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Oil Change</a></li>
+                        <li><a href="#">General Service</a></li>
+                        <li><a href="#">Brake Service</a></li>
+                        <li><a href="#">AC Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Vikas Nagar, Satara, MH</li>
+                        <li><i class="fas fa-phone"></i> 9322646709</li>
+                        <li><i class="fas fa-envelope"></i> harshalinfo@autocareindia.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 AutoCare India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="booking-modal" id="bookingModal">
+        <div class="booking-form">
+            <div class="form-header">
+                <h3>Book Your Service</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div id="formMessages"></div>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="centerName">Service Center</label>
+                    <input type="text" id="centerName" class="form-control" readonly>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerName">Your Name *</label>
+                        <input type="text" id="customerName" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number *</label>
+                        <input type="tel" id="customerPhone" class="form-control" placeholder="Enter your phone number" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email Address</label>
+                    <input type="email" id="customerEmail" class="form-control" placeholder="Enter your email">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehicleType">Vehicle Type *</label>
+                        <select id="vehicleType" class="form-control" required>
+                            <option value="">Select Vehicle Type</option>
+                            <option value="motorcycle">Motorcycle</option>
+                            <option value="scooter">Scooter</option>
+                            <option value="car">Car</option>
+                            <option value="suv">SUV</option>
+                            <option value="truck">Truck</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicleBrand">Vehicle Brand *</label>
+                        <input type="text" id="vehicleBrand" class="form-control" placeholder="e.g., Honda, Suzuki" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehicleModel">Vehicle Model *</label>
+                        <input type="text" id="vehicleModel" class="form-control" placeholder="e.g., Activa, Swift" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicleYear">Vehicle Year *</label>
+                        <input type="number" id="vehicleYear" class="form-control" placeholder="e.g., 2020" min="1990" max="2023" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceType">Service Type *</label>
+                    <select id="serviceType" class="form-control" required>
+                        <option value="">Select Service Type</option>
+                        <option value="oil-change">Oil Change</option>
+                        <option value="general-service">General Service</option>
+                        <option value="brake-service">Brake Service</option>
+                        <option value="ac-service">AC Service</option>
+                        <option value="chain-service">Chain Service</option>
+                        <option value="suspension-service">Suspension Service</option>
+                        <option value="electrical-check">Electrical Check</option>
+                        <option value="carburetor-cleaning">Carburetor Cleaning</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="serviceDate">Preferred Date *</label>
+                        <input type="date" id="serviceDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceTime">Preferred Time *</label>
+                        <select id="serviceTime" class="form-control" required>
+                            <option value="">Select Time</option>
+                            <option value="9:00 AM">9:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="1:00 PM">1:00 PM</option>
+                            <option value="2:00 PM">2:00 PM</option>
+                            <option value="3:00 PM">3:00 PM</option>
+                            <option value="4:00 PM">4:00 PM</option>
+                            <option value="5:00 PM">5:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests</label>
+                    <textarea id="specialRequests" class="form-control" rows="3" placeholder="Any specific issues or requests..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <span id="submitText">Confirm Booking</span>
+                    <div class="spinner" id="loadingSpinner" style="display: none;"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="messageContainer"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Main website functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!checkAuth()) return;
+
+            const user = authManager.getCurrentUser();
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userAvatar').textContent = user.name.charAt(0).toUpperCase();
+
+            // Show admin link if user is admin
+            if (authManager.isAdmin()) {
+                document.getElementById('adminLink').style.display = 'block';
+            }
+
+            setupLogout();
+            setupBookingModal();
+            setMinDate();
+        });
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function setupBookingModal() {
+            const bookButtons = document.querySelectorAll('.book-btn');
+            const bookingModal = document.getElementById('bookingModal');
+            const closeModal = document.getElementById('closeModal');
+            const centerName = document.getElementById('centerName');
+
+            bookButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const center = this.getAttribute('data-center');
+                    centerName.value = center;
+                    bookingModal.style.display = 'flex';
+                    
+                    // Pre-fill customer name if available
+                    const user = authManager.getCurrentUser();
+                    if (user && user.name) {
+                        document.getElementById('customerName').value = user.name;
+                    }
+                });
+            });
+
+            closeModal.addEventListener('click', function() {
+                bookingModal.style.display = 'none';
+            });
+
+            window.addEventListener('click', function(e) {
+                if (e.target === bookingModal) {
+                    bookingModal.style.display = 'none';
+                }
+            });
+
+            // Booking form submission
+            document.getElementById('bookingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const submitBtn = document.getElementById('submitBtn');
+                const submitText = document.getElementById('submitText');
+                const loadingSpinner = document.getElementById('loadingSpinner');
+                
+                // Show loading state
+                submitText.textContent = 'Processing...';
+                loadingSpinner.style.display = 'inline-block';
+                submitBtn.disabled = true;
+
+                try {
+                    const formData = {
+                        centerName: document.getElementById('centerName').value,
+                        customerName: document.getElementById('customerName').value,
+                        customerPhone: document.getElementById('customerPhone').value,
+                        customerEmail: document.getElementById('customerEmail').value,
+                        vehicleType: document.getElementById('vehicleType').value,
+                        vehicleBrand: document.getElementById('vehicleBrand').value,
+                        vehicleModel: document.getElementById('vehicleModel').value,
+                        vehicleYear: parseInt(document.getElementById('vehicleYear').value),
+                        serviceType: document.getElementById('serviceType').value,
+                        serviceDate: document.getElementById('serviceDate').value,
+                        serviceTime: document.getElementById('serviceTime').value,
+                        specialRequests: document.getElementById('specialRequests').value
+                    };
+
+                    // Save booking using our auth manager
+                    const booking = authManager.createBooking(formData);
+                    
+                    showMessage(`Booking confirmed! Your booking ID is: ${booking.id}`, 'success');
+                    
+                    // Reset form
+                    document.getElementById('bookingForm').reset();
+                    
+                    // Close modal after 2 seconds
+                    setTimeout(() => {
+                        bookingModal.style.display = 'none';
+                        
+                        // Reset button state
+                        submitText.textContent = 'Confirm Booking';
+                        loadingSpinner.style.display = 'none';
+                        submitBtn.disabled = false;
+                    }, 2000);
+
+                } catch (error) {
+                    console.error('Error:', error);
+                    showMessage(`Error: ${error.message}`, 'error');
+                    
+                    // Reset button state on error
+                    submitText.textContent = 'Confirm Booking';
+                    loadingSpinner.style.display = 'none';
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('serviceDate').setAttribute('min', today);
+        }
+    </script>
+</body>
+</html>

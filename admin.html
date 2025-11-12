@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCare India | Admin Panel</title>
+    <!-- Fix the CSS path -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <h1>AutoCare <span>Admin</span></h1>
+                </div>
+                <nav class="admin-nav">
+                    <ul>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#bookings">Bookings</a></li>
+                        <li><a href="main.html">Main Site</a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <span id="userName">Admin</span>
+                    <button class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section class="section" id="dashboard">
+        <div class="container">
+            <div class="section-title">
+                <h2>Admin Dashboard</h2>
+                <p>Manage your service bookings and website</p>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid" id="statsGrid">
+                <!-- Stats will be loaded by JavaScript -->
+            </div>
+
+            <!-- Quick Actions -->
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <button class="btn btn-primary" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bookings Section -->
+    <section class="section" id="bookings" style="background: #f8f9fa;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Manage Bookings</h2>
+                <p>View and manage all service bookings</p>
+            </div>
+
+            <div class="admin-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Service Center</th>
+                            <th>Vehicle</th>
+                            <th>Service</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTable">
+                        <!-- Bookings will be loaded by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div id="messageContainer"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Admin page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!checkAuth() || !checkAdmin()) return;
+
+            const user = authManager.getCurrentUser();
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userAvatar').textContent = user.name.charAt(0).toUpperCase();
+
+            setupLogout();
+            loadDashboard();
+            loadBookings();
+        });
+
+        function loadDashboard() {
+            const stats = authManager.getStats();
+            const statsGrid = document.getElementById('statsGrid');
+            
+            statsGrid.innerHTML = `
+                <div class="stat-card">
+                    <span class="stat-number">${stats.totalBookings}</span>
+                    <span class="stat-label">Total Bookings</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">${stats.pendingBookings}</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">${stats.confirmedBookings}</span>
+                    <span class="stat-label">Confirmed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">${stats.completedBookings}</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+            `;
+        }
+
+        function loadBookings() {
+            const bookings = authManager.getBookings();
+            const tableBody = document.getElementById('bookingsTable');
+            
+            if (bookings.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 2rem;">
+                            No bookings found
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = bookings.map(booking => `
+                <tr>
+                    <td>${booking.id}</td>
+                    <td>
+                        <strong>${booking.customerName}</strong><br>
+                        <small>${booking.customerPhone}</small>
+                    </td>
+                    <td>${booking.centerName}</td>
+                    <td>${booking.vehicleBrand} ${booking.vehicleModel} (${booking.vehicleYear})</td>
+                    <td>${booking.serviceType}</td>
+                    <td>
+                        ${new Date(booking.serviceDate).toLocaleDateString()}<br>
+                        <small>${booking.serviceTime}</small>
+                    </td>
+                    <td>
+                        <span class="status-${booking.status}">${booking.status}</span>
+                    </td>
+                    <td>
+                        <button class="action-btn btn-edit" onclick="updateStatus(${booking.id}, 'confirmed')">
+                            Confirm
+                        </button>
+                        <button class="action-btn btn-edit" onclick="updateStatus(${booking.id}, 'completed')">
+                            Complete
+                        </button>
+                        <button class="action-btn btn-delete" onclick="deleteBooking(${booking.id})">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateStatus(bookingId, status) {
+            if (authManager.updateBookingStatus(bookingId, status)) {
+                showMessage(`Booking ${status} successfully!`, 'success');
+                loadDashboard();
+                loadBookings();
+            } else {
+                showMessage('Error updating booking', 'error');
+            }
+        }
+
+        function deleteBooking(bookingId) {
+            if (confirm('Are you sure you want to delete this booking?')) {
+                if (authManager.deleteBooking(bookingId)) {
+                    showMessage('Booking deleted successfully!', 'success');
+                    loadDashboard();
+                    loadBookings();
+                } else {
+                    showMessage('Error deleting booking', 'error');
+                }
+            }
+        }
+
+        function refreshData() {
+            loadDashboard();
+            loadBookings();
+            showMessage('Data refreshed!', 'success');
+        }
+    </script>
+</body>
+</html>
